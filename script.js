@@ -9,7 +9,9 @@
   document.addEventListener('DOMContentLoaded', () => {
     const button = document.querySelector('.theme-toggle');
     const label = () => {
-      button.textContent = root.dataset.theme === 'dark' ? 'Light mode' : 'Dark mode';
+      const text = root.dataset.theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode';
+      button.setAttribute('aria-label', text);
+      button.title = text;
     };
     button.hidden = false;
     label();
